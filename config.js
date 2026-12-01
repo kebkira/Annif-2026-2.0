@@ -13,12 +13,12 @@ window.CONFIG = {
 
   // ---------- Verrouillage du cadeau ----------
   secretCode: "1313",
-  codeHint: "Indice : ton jour de naissance, deux fois.",
+  codeHint: "Indice : Quatre chiffres ton jour de naissance.",
 
   // ---------- Date d'ouverture ----------
   // L'app reste fermée jusqu'à cette date/heure (heure du téléphone).
   // Ouvre l'app avec ?preview pour tester sans attendre.
-  unlockDate: "2026-12-13T00:00:00",
+  unlockDate: "2026-12-01T00:00:00",
   eventDate: "13 décembre 2026",
   birthday: "2008-12-13",                   // utilisé pour l'agenda (rappel annuel)
 
