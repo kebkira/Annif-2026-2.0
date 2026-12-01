@@ -34,18 +34,19 @@
   }
   window.App = { go, replay };
 
+  // Ordre : compte à rebours -> (le jour J) code du cadeau -> prénom -> histoire -> son espace
   async function boot() {
     await Lock.guard();
-    const afterCode = () => Story.countdown(() => {
-      const start = () => {
-        if (store.get('finished', false)) enterShell();
-        else Story.play(() => { store.set('finished', true); enterShell(); });
-      };
-      // Le prénom est demandé dès qu'il manque, même si le cadeau a déjà été vu (ancienne version)
+    const start = () => {
+      if (store.get('finished', false)) enterShell();
+      else Story.play(() => { store.set('finished', true); enterShell(); });
+    };
+    // Le prénom est demandé dès qu'il manque, même si le cadeau a déjà été vu (ancienne version)
+    const afterCode = () => {
       if (!store.get('name', null)) Story.nameView(() => { document.title = Core.who() + ' · Ma petite sirène'; start(); });
       else start();
-    });
-    if (!store.get('unlocked', false)) Story.lockView(afterCode); else afterCode();
+    };
+    Story.countdown(() => { if (!store.get('unlocked', false)) Story.lockView(afterCode); else afterCode(); });
   }
   boot();
 
